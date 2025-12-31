@@ -1,8 +1,8 @@
-
 import React, { useEffect, useRef, useState } from 'react';
 import TypingText from './TypingText';
 import img1 from '../img/1.png';
 import img2 from '../img/2.png';
+import img3 from '../img/3.jpg';
 
 const LetterPage: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -178,6 +178,8 @@ const LetterPage: React.FC = () => {
           />
         </section>
 
+
+
         <section className="animate-in fade-in duration-1000 pb-12">
           <div className="p-8 md:p-12 bg-white rounded-3xl border border-gray-100 shadow-sm text-center">
             <h2 className="text-3xl font-bold mb-6 text-black">Terima Kasih Banyak, Putri!</h2>
@@ -191,6 +193,15 @@ const LetterPage: React.FC = () => {
               </p>
             </div>
           </div>
+        </section>
+
+        {/* Third Image Section */}
+        <section className="flex justify-center animate-in fade-in duration-1000 pb-20">
+          <img
+            src={img3}
+            alt="For Putri"
+            className="w-1/2 max-w-[400px] rounded-full shadow-lg"
+          />
         </section>
 
         {/* Closing Interaction Section */}
