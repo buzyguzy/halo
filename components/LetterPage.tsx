@@ -1,6 +1,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import TypingText from './TypingText';
+import img1 from '../img/1.png';
+import img2 from '../img/2.png';
 
 const LetterPage: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -85,7 +87,7 @@ const LetterPage: React.FC = () => {
       {/* Image Section */}
       <section className="pt-2 pb-16 flex justify-center animate-in fade-in duration-1000 delay-500">
         <img
-          src="/img/1.png"
+          src={img1}
           alt="For Putri"
           className="w-1/2 max-w-[200px] rounded-full shadow-lg"
         />
@@ -170,7 +172,7 @@ const LetterPage: React.FC = () => {
         {/* Second Image Section */}
         <section className="flex justify-center animate-in fade-in duration-1000">
           <img
-            src="/img/2.png"
+            src={img2}
             alt="For Putri"
             className="w-1/2 max-w-[400px] rounded-full shadow-lg"
           />
