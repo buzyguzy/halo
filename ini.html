@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for Putri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 672px;
+            margin: 0 auto;
+            padding: 80px 24px 128px;
+            position: relative;
+            cursor: pointer;
+            animation: fade-in 1.2s ease-out forwards;
+        }
+
+        /* Auto-scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 20;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .scroll-indicator.active {
+            background-color: #dcfce7;
+            color: #16a34a;
+        }
+
+        .scroll-indicator.paused {
+            background-color: #f3f4f6;
+            color: #6b7280;
+        }
+
+        /* Initial Section */
+        .initial-section {
+            min-height: 15vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            opacity: 0;
+            animation: fade-in 1s ease-out forwards;
+            animation-delay: 0.2s;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .typing-text {
+            display: inline-block;
+            overflow: hidden;
+            border-right: 2px solid #1a1a1a;
+            white-space: nowrap;
+            animation: typing 1.5s steps(12) 0.3s forwards, blink 0.7s step-end infinite;
+            width: 0;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #6b7280;
+            font-weight: 300;
+            font-style: italic;
+            opacity: 0;
+            animation: fade-in 1s ease-out forwards;
+            animation-delay: 2s;
+        }
+
+        /* Image Sections */
+        .image-section {
+            padding: 8px 0 64px;
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            animation: fade-in 1s ease-out forwards;
+            animation-delay: 0.4s;
+        }
+
+        .image-section img {
+            width: 50%;
+            max-width: 200px;
+            border-radius: 9999px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .image-section-large img {
+            max-width: 400px;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 96px;
+        }
+
+        section {
+            opacity: 0;
+            animation: fade-in 1s ease-out forwards;
+        }
+
+        section:nth-child(1) {
+            animation-delay: 0.6s;
+        }
+
+        section:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        section:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        section:nth-child(4) {
+            animation-delay: 1.2s;
+        }
+
+        section:nth-child(5) {
+            animation-delay: 1.4s;
+        }
+
+        section:nth-child(6) {
+            animation-delay: 1.6s;
+        }
+
+        section:nth-child(7) {
+            animation-delay: 1.8s;
+        }
+
+        section:nth-child(8) {
+            animation-delay: 2s;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #1f2937;
+        }
+
+        .content-text {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            font-size: 1.125rem;
+            color: #4b5563;
+            line-height: 1.8;
+        }
+
+        .italic-quote {
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        /* Final Card */
+        .final-card {
+            padding: 32px;
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #f3f4f6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .final-card h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: black;
+        }
+
+        .final-card .content-text {
+            font-size: 1.125rem;
+        }
+
+        .final-card .semibold {
+            font-weight: 600;
+            color: black;
+        }
+
+        /* Closing Section */
+        .closing-section {
+            padding-bottom: 128px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .read-button {
+            padding: 8px 24px;
+            border: 1px solid #e5e7eb;
+            color: #9ca3af;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 500;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .read-button:hover {
+            color: #1f2937;
+            border-color: #1f2937;
+        }
+
+        .acknowledgement {
+            text-align: center;
+            display: none;
+        }
+
+        .acknowledgement.show {
+            display: block;
+            animation: zoom-in 0.7s ease-out forwards;
+        }
+
+        .heart-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            animation: bounce 1s infinite;
+        }
+
+        .ack-text {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: #1f2937;
+        }
+
+        .ack-subtext {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+
+        /* Home Button */
+        .home-button {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 48px;
+            height: 48px;
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .home-button:hover {
+            color: black;
+        }
+
+        /* Hearts Overlay */
+        .hearts-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+            display: none;
+        }
+
+        .hearts-overlay.show {
+            display: block;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -20px;
+            opacity: 0;
+            animation: float-up 3s ease-out forwards;
+        }
+
+        /* Animations */
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        @keyframes fade-in {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoom-in {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .container {
+                padding: 128px 24px;
+            }
+
+            .title {
+                font-size: 3.75rem;
+            }
+
+            .main-content {
+                gap: 128px;
+            }
+
+            .content-text {
+                font-size: 1.25rem;
+            }
+
+            .final-card {
+                padding: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <!-- Auto-scroll indicator -->
+        <div class="scroll-indicator active" id="scrollIndicator">▶ Auto-scroll</div>
+
+        <!-- Initial Section -->
+        <div class="initial-section">
+            <h1 class="title">
+                <span class="typing-text" id="typingText">Halo, Putri.</span>
+            </h1>
+            <p class="subtitle">Baca perlahan ya . . .</p>
+        </div>
+
+        <!-- First Image -->
+        <div class="image-section">
+            <img src="img/1.png" alt="For Putri">
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <section>
+                <h2>I Just Wanna Say</h2>
+                <div class="content-text">
+                    <p>Terima kasih banyak ya, Putri. Kehadiranmu ternyata memberikan kehidupan baru yang sangat indah.
+                        Luka-luka yang sembuh secara alami, kehadiranmu memberikan pandangan bahwa ternyata aku bisa
+                        hidup dengan rasa "berarti" di semesta ini.</p>
+                    <p>Kehadiranmu itu seperti cahaya kecil yang menenangkan di tengah kegelapan dan riuhnya duniaku.
+                        Dan ternyata aku menjadi "hidup" ketika adanya dirimu di sini. Sederhana dan sangat memberi
+                        makna.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>There's One Thing You Should Know</h2>
+                <div class="content-text">
+                    <p>The first day I saw you, I just clueless. Aku hanya nyeletuk waktu itu, kenapa kita harus bertemu
+                        dengan kondisi sudah seperti ini? 13 Juni 2024, aku hanya bilang "Make me meet her again suatu
+                        saat nanti".</p>
+                    <p class="italic-quote">"Dan dengan jalan yang tiba-tiba dan begitu mulus, you are here now."</p>
+                    <p>Ternyata aku mengagumimu dari awal, I just let the universe works normally. Dan ternyata, kita
+                        bertemu untuk kedua kalinya. ABCDev? Adalah sebuah ketidaksengajaan yang sangat membekas. Aku
+                        memilih jalan untuk memilihmu bergabung dan memberi apa yang sangat membuatku hidup ke dalam
+                        dirimu. I can see your potential, I can see the beauty inside of you.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Putri, Maafkan Aku, ya!</h2>
+                <div class="content-text">
+                    <p>Maafin aku ya Put. Tapi, aku sangat bahagia ketika hari-hariku bersama orang yang memang
+                        mempunyai energi yang sama di bidang yang membuatku hidup, kamu.</p>
+                    <p>Maafin aku ya Put. Yang ternyata aku sangat bahagia ketika kita diskusi, kita brainstorming, kita
+                        pusing bareng, kita ngide, kita eksperimen, kita melakukan hal yang sangat seru di ABCDev dan
+                        itu membuatku hidup.</p>
+                    <p>Maafin aku ya Put. Yang ternyata luka-luka sembuh ketika ada kamu, yang ternyata aku bisa
+                        mempunyai kehidupan yang I've never have before.</p>
+                    <p>Maafin aku ya Put. Yang ternyata your soft-positive words itu adalah kehidupan yang aku butuhkan.
+                    </p>
+                    <p>Maafin aku ya Put. Yang ternyata kamu adalah kehidupan yang aku butuhkan.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Tapi, Put . . .</h2>
+                <div class="content-text">
+                    <p>Apapun yang sudah terjadi, apapun yang aku rasakan, jangan jadikan sebuah hambatan buatmu
+                        berkembang disini, ya. Karena aku tahu betapa kamu bisa menjadi seorang yang luar biasa. Jadilah
+                        Putri yang aku kagumi like the first time I saw you.</p>
+                    <p>Aku yang akan mengalah, hidup dengan perasaan ini, meskipun hanya one sided, kamu adalah dunia
+                        yang aku butuhkan. Maaf sudah membuatmu tidak nyaman, I'll stop doing like this.</p>
+                    <p>Aku ingin kamu tahu satu hal: aku akan tetap terus ada buat kamu dan hidup dengan rasa ini di
+                        kotak istimewa yang kusimpan di hidupku.</p>
+                    <p>Tetap menjadi Putri yang selalu positive vibes, ceria, dan menyegarkan dimanapun kamu berada, ya
+                        Put!</p>
+                </div>
+            </section>
+
+            <!-- Second Image -->
+            <section class="image-section image-section-large" style="padding: 0;">
+                <img src="img/2.png" alt="For Putri">
+            </section>
+
+            <!-- Final Card -->
+            <section>
+                <div class="final-card">
+                    <h2>Terima Kasih Banyak, Putri!</h2>
+                    <div class="content-text">
+                        <p>Di penghujung tahun ini, aku hanya ingin kamu selalu ingat betapa istimewanya kamu di
+                            hidupku.</p>
+                        <p class="semibold">Tetaplah jadi Putri yang luar biasa ya!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Closing Section -->
+            <section class="closing-section">
+                <button class="read-button" id="readButton">Klik Ini Kalau Kamu Sudah Membaca Sampai Habis</button>
+                <div class="acknowledgement" id="acknowledgement">
+                    <div class="heart-icon">❤️</div>
+                    <p class="ack-text">Terima kasih sudah membacanya sampai habis, Putri.</p>
+                    <p class="ack-subtext">Semoga harimu selalu menyenangkan.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Home Button -->
+        <button class="home-button" id="homeButton">↑</button>
+
+        <!-- Hearts Overlay -->
+        <div class="hearts-overlay" id="heartsOverlay"></div>
+    </div>
+
+    <script>
+        // Auto-scroll functionality
+        let isAutoScrolling = true;
+        const container = document.getElementById('container');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        let animationId = null;
+
+        // Reading time calculation
+        const totalWords = 450;
+        const wordsPerMinute = 150;
+        const totalReadTime = (totalWords / wordsPerMinute) * 60 * 1000;
+        const startDelay = 3000;
+
+        function startAutoScroll() {
+            if (!isAutoScrolling) return;
+
+            const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const startTime = Date.now();
+            const startScrollY = window.scrollY;
+            const remainingDistance = documentHeight - startScrollY;
+
+            function animateScroll() {
+                if (!isAutoScrolling) return;
+
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / totalReadTime, 1);
+                const easeProgress = 1 - Math.pow(1 - progress, 2);
+                const newScrollY = startScrollY + (remainingDistance * easeProgress);
+                window.scrollTo(0, newScrollY);
+
+                if (progress < 1 && isAutoScrolling) {
+                    animationId = requestAnimationFrame(animateScroll);
+                }
+            }
+
+            animationId = requestAnimationFrame(animateScroll);
+        }
+
+        setTimeout(startAutoScroll, startDelay);
+
+        // Toggle auto-scroll on click
+        container.addEventListener('click', function (e) {
+            if (e.target.id === 'readButton' || e.target.id === 'homeButton') return;
+
+            isAutoScrolling = !isAutoScrolling;
+            scrollIndicator.textContent = isAutoScrolling ? '▶ Auto-scroll' : '⏸ Paused';
+            scrollIndicator.className = 'scroll-indicator ' + (isAutoScrolling ? 'active' : 'paused');
+
+            if (isAutoScrolling) {
+                startAutoScroll();
+            } else if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+        });
+
+        // Home button
+        document.getElementById('homeButton').addEventListener('click', function (e) {
+            e.stopPropagation();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Read button acknowledgement
+        document.getElementById('readButton').addEventListener('click', function (e) {
+            e.stopPropagation();
+            this.style.display = 'none';
+            const ack = document.getElementById('acknowledgement');
+            ack.classList.add('show');
+
+            // Show floating hearts
+            const overlay = document.getElementById('heartsOverlay');
+            overlay.classList.add('show');
+
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                overlay.appendChild(heart);
+            }
+        });
+
+        // Typing animation
+        const typingText = document.getElementById('typingText');
+        typingText.style.width = '0';
+        setTimeout(() => {
+            typingText.style.animation = 'typing 1.5s steps(12) forwards, blink 0.7s step-end infinite';
+        }, 300);
+    </script>
+</body>
+
+</html>
